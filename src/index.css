@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --bg-canvas: #F4F7FA;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EDF2F7;
+    --text-primary: #0B1F3A;
+    --text-secondary: #475569;
+    --border-hairline: #E2E8F0;
+
+    --brand-navy: #0B1F3A;
+    --brand-teal: #0D9488;
+    --brand-cyan: #0891B2;
+  }
+
+  .dark {
+    --bg-canvas: #0B1320;
+    --bg-surface: #111C2E;
+    --bg-subtle: #18263D;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --border-hairline: #1E293B;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet map container tweaks for light/dark contrast */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.82) contrast(1.08) saturate(0.85);
+}

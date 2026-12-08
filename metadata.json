@@ -1,0 +1,6 @@
+{
+  "name": "MedRelay AI",
+  "description": "Predict Shortages. Prevent Waste. Save Lives. Simulated healthcare inventory and supply chain decision intelligence platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
